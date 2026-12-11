@@ -23,11 +23,9 @@ To see it, **double-click `index.html`**. No internet or server needed.
 | `NOTES.md` | This file. |
 
 ### Placeholders
-Anything in **[square brackets]** in `data.js` is a placeholder. On the page it gets a **yellow dashed outline**. The **"38 TODOs"** badge in the top bar counts how many are left, including links with an empty `url`. When you reach 0 the badge disappears by itself.
+Anything in **[square brackets]** in `data.js` is a placeholder. On the page it gets a **yellow dashed outline**. The **TODOs** badge in the top bar counts how many are left, including links with an empty `url`. When you reach 0 the badge disappears by itself.
 
-I only wrote things you told me (first year, Formula SAE since October, Altium, Python basics, ROS 2 concepts, Linux, Docker, one ESP32 project with AI-generated code). Everything else is a placeholder. **Please check two things:**
-- I assumed you joined Formula SAE in **October 2026**. Fix the year in `data.js` if that's wrong.
-- The ESP32 project says it was built with AI-generated code, because that's what you told me. Being upfront about it is a good look. The strongest version adds what *you* debugged or changed (there's a placeholder for that).
+All the content comes from what you told me, your resume and your ESP32 repo's README. Nothing is made up. The two things still empty are the **resume** file and the **Email** link.
 
 ### Resume
 1. Put your PDF in this folder, next to `index.html` (e.g. `resume.pdf`).

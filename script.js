@@ -300,13 +300,18 @@
           ["program", g.program], ["school", g.school], ["years", g.years],
           ["now in", g.currentYear], ["focus", g.focus],
         ].filter((r) => r[1]);
-        const courses = (g.courses || []).map((c, i) => `
+        // code and status columns only appear if at least one course has them
+        const list = g.courses || [];
+        const showCode = list.some((c) => c.code);
+        const showStatus = list.some((c) => c.status);
+        const courses = list.map((c, i) => `
           <tr>
             <td><span class="pin">${i + 1}</span></td>
-            <td class="mono">${fmt(c.code)}</td>
+            ${showCode ? `<td class="mono">${fmt(c.code)}</td>` : ""}
             <td>${fmt(c.name)}</td>
-            <td>${statusPill(c.status)}</td>
+            ${showStatus ? `<td>${statusPill(c.status)}</td>` : ""}
           </tr>`).join("");
+        const head = `<th>pin</th>${showCode ? "<th>code</th>" : ""}<th>course</th>${showStatus ? "<th>status</th>" : ""}`;
         return `
           <h3 class="sec">// overview</h3>
           <dl class="spec">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${fmt(v)}</dd>`).join("")}</dl>
@@ -314,7 +319,7 @@
             <h3 class="sec">// courses</h3>
             <div class="table-wrap">
               <table class="table">
-                <thead><tr><th>pin</th><th>code</th><th>course</th><th>status</th></tr></thead>
+                <thead><tr>${head}</tr></thead>
                 <tbody>${courses}</tbody>
               </table>
             </div>` : ""}
