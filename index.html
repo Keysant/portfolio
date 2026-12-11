@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio — Computer Engineering</title>
+  <meta name="description" content="Portfolio of a Computer Engineering student interested in firmware.">
+  <meta name="theme-color" content="#0a1210">
+  <!-- Tab icon: a tiny copper chip with a green LED, drawn inline so no extra file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23c9cfd2'%3E%3Crect x='2' y='9' width='5' height='3'/%3E%3Crect x='2' y='15' width='5' height='3'/%3E%3Crect x='2' y='21' width='5' height='3'/%3E%3Crect x='25' y='9' width='5' height='3'/%3E%3Crect x='25' y='15' width='5' height='3'/%3E%3Crect x='25' y='21' width='5' height='3'/%3E%3C/g%3E%3Crect x='6' y='5' width='20' height='23' rx='3' fill='%23e0955c'/%3E%3Ccircle cx='11' cy='10' r='2.2' fill='%2363f29a'/%3E%3C/svg%3E">
+
+  <!-- Fonts: if you are offline, the browser falls back to built-in fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ 1. BOOT SCREEN (shown for ~2 seconds, skippable) ============ -->
+  <div id="boot" class="boot" role="status" aria-label="Loading — press any key to skip">
+    <pre id="boot-log" class="boot-log" aria-hidden="true"></pre>
+    <button id="boot-skip" class="boot-skip" type="button">skip &rarr;</button>
+    <div class="boot-bar"><span id="boot-bar-fill"></span></div>
+  </div>
+
+  <!-- ============ 2. WALLPAPER (a PCB drawn by script.js) ============ -->
+  <canvas id="pcb" class="pcb" aria-hidden="true"></canvas>
+  <canvas id="pulses" class="pcb" aria-hidden="true"></canvas>
+
+  <!-- ============ 3. TOP MENU BAR ============ -->
+  <header class="menubar">
+    <div class="menubar-left">
+      <span class="led" aria-hidden="true"></span>
+      <strong id="menu-name" class="menu-name"></strong>
+      <span id="menu-title" class="menu-title"></span>
+    </div>
+    <div class="menubar-right">
+      <button id="todo-chip" class="todo-chip" type="button" hidden></button>
+      <button id="reboot" class="menu-btn hide-sm" type="button" title="Replay the boot screen">&#x23FB; reboot</button>
+      <time id="clock" class="clock hide-sm"></time>
+      <button class="resume-btn js-resume" type="button">
+        <span aria-hidden="true">&#x2193;</span> <span class="js-resume-label">Resume</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ 4. DESKTOP ============ -->
+  <main id="desktop" class="desktop">
+
+    <!-- Folder icons are added here by script.js (from data.js → folders) -->
+    <nav id="icons" class="icons" aria-label="Folders"></nav>
+
+    <!-- The "chip" in the middle with your name on it -->
+    <section class="chip-wrap" aria-labelledby="hero-name">
+      <div class="chip">
+        <span class="chip-notch" aria-hidden="true"></span>
+        <span class="chip-pin1" aria-hidden="true"></span>
+        <span id="chip-ref" class="chip-ref" aria-hidden="true">U1</span>
+        <h1 id="hero-name" class="chip-name"></h1>
+        <p id="hero-title" class="chip-title"></p>
+        <p id="hero-tagline" class="chip-tagline"></p>
+        <div class="chip-actions">
+          <button class="resume-btn big js-resume" type="button">
+            <span aria-hidden="true">&#x2193;</span> <span class="js-resume-label">Resume</span>
+          </button>
+          <button id="hero-open" class="ghost-btn" type="button">open projects/</button>
+        </div>
+      </div>
+      <p class="chip-hint hide-sm">click a folder to open it &middot; drag windows by their title bar &middot; <kbd>Esc</kbd> closes</p>
+    </section>
+
+    <!-- The yellow "Kapton tape" note -->
+    <aside id="note" class="note" aria-label="Status note"></aside>
+
+    <!-- Open windows get added here -->
+    <div id="windows"></div>
+  </main>
+
+  <!-- ============ 5. TASKBAR (bottom) ============ -->
+  <footer class="taskbar">
+    <div id="tasks" class="tasks" aria-label="Open windows"></div>
+    <div id="links" class="links"></div>
+  </footer>
+
+  <!-- Little pop-up message -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Order matters: data first, then the code that uses it. -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
